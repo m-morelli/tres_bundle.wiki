@@ -24,6 +24,8 @@ Synch realizes the sampling. It is an empty Subsystem with just the input and th
 
 The problem is caused by a misuse of the semantics of the Enabled Subsystem, which, by definition, enables the flowing of data _between_ the time steps in which the state changes from enabled (time steps 3, 6, and so on) to not enabled (3+one time step, 6+one time step and so on).
 
+# Proposed Solution
+
 We propose a solution based on (3). In our method, the Subsystem to be activated at precise time steps (Synch in the above example) is enclosed into a Function-Call Subsystem, whose semantics fits well for this purpose. To break any eventual dependency loop with the activator, the Function-Call Subsystem is put inside an Enabled Subsystem, which is driven by a Detect Increase Block as proposed in (3). An S-Function is implemented that acts like a Enable-to-Function-Call converter, and is put inside the Enabled Subsystem to drive the Function-Call block. This also "modifies" the semantics of the Enabled Subsystem to comply with Function-Call (with the already mentioned advantage of breaking any eventual function-call dependecy loop, which was the problem of method (1)). The previous example implemented according to our method is like this
 
 (a)
